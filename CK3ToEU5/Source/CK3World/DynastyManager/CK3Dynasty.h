@@ -15,7 +15,7 @@ class Character;
 class Dynasty: commonItems::parser
 {
   public:
-	using commonItems::parser::foundScalar;
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	Dynasty() = default;
 	Dynasty(std::istream& theStream, long long theID);
 

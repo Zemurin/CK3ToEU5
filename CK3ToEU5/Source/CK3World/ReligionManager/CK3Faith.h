@@ -20,7 +20,7 @@ class Title;
 class Faith: commonItems::parser
 {
   public:
-	using commonItems::parser::foundScalar;
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	Faith() = default;
 	Faith(std::istream& theStream, long long theID, const commonItems::Color::Factory& colorFactory);
 

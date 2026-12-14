@@ -3,9 +3,6 @@
 #include <gmock/gmock-matchers.h>
 #include <gmock/gmock-more-matchers.h>
 
-using testing::ElementsAre;
-using testing::IsEmpty;
-
 TEST(Mappers_HeritageMapperTests, UnknownHeritageGivesNothing)
 {
 	std::stringstream input;
@@ -13,7 +10,7 @@ TEST(Mappers_HeritageMapperTests, UnknownHeritageGivesNothing)
 	mappers::HeritageMapper mapper;
 	mapper.loadMappingRules(input);
 
-	EXPECT_THAT(mapper.getEU5CultureGroups("heritage_west_slavic"), IsEmpty());
+	EXPECT_THAT(mapper.getEU5CultureGroups("heritage_west_slavic"), testing::IsEmpty());
 }
 
 TEST(Mappers_HeritageMapperTests, HeritageGivesGroupsInFileOrderWithoutDuplicates)
@@ -23,7 +20,7 @@ TEST(Mappers_HeritageMapperTests, HeritageGivesGroupsInFileOrderWithoutDuplicate
 	mappers::HeritageMapper mapper;
 	mapper.loadMappingRules(input);
 
-	EXPECT_THAT(mapper.getEU5CultureGroups("heritage_north_germanic"), ElementsAre("scandinavian_group", "germanic_group"));
+	EXPECT_THAT(mapper.getEU5CultureGroups("heritage_north_germanic"), testing::ElementsAre("scandinavian_group", "germanic_group"));
 }
 
 TEST(Mappers_HeritageMapperTests, FirstLinkWinsForDuplicateHeritages)
@@ -34,5 +31,5 @@ TEST(Mappers_HeritageMapperTests, FirstLinkWinsForDuplicateHeritages)
 	mappers::HeritageMapper mapper;
 	mapper.loadMappingRules(input);
 
-	EXPECT_THAT(mapper.getEU5CultureGroups("heritage_north_germanic"), ElementsAre("scandinavian_group"));
+	EXPECT_THAT(mapper.getEU5CultureGroups("heritage_north_germanic"), testing::ElementsAre("scandinavian_group"));
 }

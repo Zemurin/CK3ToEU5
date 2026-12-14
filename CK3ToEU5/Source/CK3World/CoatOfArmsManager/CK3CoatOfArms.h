@@ -17,7 +17,7 @@ namespace CK3
 class CoatOfArms: commonItems::parser
 {
   public:
-	using commonItems::parser::foundScalar;
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	CoatOfArms() = default;
 	CoatOfArms(std::istream& theStream, long long theID, const commonItems::Color::Factory& colorFactory);
 

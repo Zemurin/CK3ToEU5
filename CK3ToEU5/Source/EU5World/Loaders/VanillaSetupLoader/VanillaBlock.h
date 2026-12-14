@@ -16,8 +16,8 @@ namespace EU5
 class VanillaBlock: commonItems::parser
 {
   public:
-	using commonItems::parser::foundScalar; // Was it a lone value (key = none) where the block should be?
-	using commonItems::parser::getScalar;
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); } // Was it a lone value (key = none) where the block should be?
+	[[nodiscard]] const auto& getScalar() const { return commonItems::parser::getScalar(); }
 	VanillaBlock() = default;
 	explicit VanillaBlock(std::istream& theStream);
 

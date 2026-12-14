@@ -20,7 +20,7 @@ class Religion;
 class Rite: commonItems::parser
 {
   public:
-	using commonItems::parser::foundScalar;
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	Rite() = default;
 	Rite(std::istream& theStream, long long theID, const commonItems::Color::Factory& colorFactory);
 

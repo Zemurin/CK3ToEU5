@@ -17,7 +17,7 @@ namespace CK3
 class Province: commonItems::parser
 {
   public:
-	using commonItems::parser::foundScalar;
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	Province() = default;
 	Province(std::istream& theStream, int theID);
 

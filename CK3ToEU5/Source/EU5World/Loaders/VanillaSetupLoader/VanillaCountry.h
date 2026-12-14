@@ -15,8 +15,8 @@ namespace EU5
 class VanillaCountry: commonItems::parser
 {
   public:
-	using commonItems::parser::foundScalar; // Was it a lone value (TAG = none) where the block should be?
-	using commonItems::parser::getScalar;
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); } // Was it a lone value (TAG = none) where the block should be?
+	[[nodiscard]] const auto& getScalar() const { return commonItems::parser::getScalar(); }
 	VanillaCountry() = default;
 	explicit VanillaCountry(std::istream& theStream);
 

@@ -16,7 +16,7 @@ class Rite;
 class CountyDetail: commonItems::parser
 {
   public:
-	using commonItems::parser::foundScalar;
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	CountyDetail() = default;
 	CountyDetail(std::istream& theStream, std::string theName);
 

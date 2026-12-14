@@ -3,9 +3,6 @@
 #include <gmock/gmock-matchers.h>
 #include <gmock/gmock-more-matchers.h>
 
-using testing::ElementsAre;
-using testing::IsEmpty;
-
 namespace
 {
 std::stringstream getRules()
@@ -31,9 +28,9 @@ TEST(Mappers_TraitMapperTests, UnknownCategoryOrTraitsGiveNothing)
 	mappers::TraitMapper mapper;
 	mapper.loadMappingRules(input);
 
-	EXPECT_THAT(mapper.getEU5Traits("general", {"just"}), IsEmpty());
-	EXPECT_THAT(mapper.getEU5Traits("ruler", {"gluttonous"}), IsEmpty());
-	EXPECT_THAT(mapper.getEU5Traits("ruler", {}), IsEmpty());
+	EXPECT_THAT(mapper.getEU5Traits("general", {"just"}), testing::IsEmpty());
+	EXPECT_THAT(mapper.getEU5Traits("ruler", {"gluttonous"}), testing::IsEmpty());
+	EXPECT_THAT(mapper.getEU5Traits("ruler", {}), testing::IsEmpty());
 }
 
 TEST(Mappers_TraitMapperTests, HighestScoresComeFirst)
@@ -43,7 +40,7 @@ TEST(Mappers_TraitMapperTests, HighestScoresComeFirst)
 	mapper.loadMappingRules(input);
 
 	// just 3 + 1 = 4, calm 3, careful 1
-	EXPECT_THAT(mapper.getEU5Traits("ruler", {"just", "pensive", "patient"}), ElementsAre("just", "calm", "careful"));
+	EXPECT_THAT(mapper.getEU5Traits("ruler", {"just", "pensive", "patient"}), testing::ElementsAre("just", "calm", "careful"));
 }
 
 TEST(Mappers_TraitMapperTests, TiesGoAlphabetically)
@@ -53,7 +50,7 @@ TEST(Mappers_TraitMapperTests, TiesGoAlphabetically)
 	mapper.loadMappingRules(input);
 
 	// calm 3, careful 3, just 3
-	EXPECT_THAT(mapper.getEU5Traits("ruler", {"calm", "shy", "just"}), ElementsAre("calm", "careful", "just"));
+	EXPECT_THAT(mapper.getEU5Traits("ruler", {"calm", "shy", "just"}), testing::ElementsAre("calm", "careful", "just"));
 }
 
 TEST(Mappers_TraitMapperTests, MaxTraitsCapsTheResult)
@@ -62,8 +59,8 @@ TEST(Mappers_TraitMapperTests, MaxTraitsCapsTheResult)
 	mappers::TraitMapper mapper;
 	mapper.loadMappingRules(input);
 
-	EXPECT_THAT(mapper.getEU5Traits("ruler", {"just", "pensive", "patient"}, 2), ElementsAre("just", "calm"));
-	EXPECT_THAT(mapper.getEU5Traits("ruler", {"just", "pensive", "patient"}, 0), ElementsAre("just", "calm", "careful"));
+	EXPECT_THAT(mapper.getEU5Traits("ruler", {"just", "pensive", "patient"}, 2), testing::ElementsAre("just", "calm"));
+	EXPECT_THAT(mapper.getEU5Traits("ruler", {"just", "pensive", "patient"}, 0), testing::ElementsAre("just", "calm", "careful"));
 }
 
 TEST(Mappers_TraitMapperTests, VetoesAndNonPositiveScoresDrop)
@@ -72,10 +69,10 @@ TEST(Mappers_TraitMapperTests, VetoesAndNonPositiveScoresDrop)
 	mappers::TraitMapper mapper;
 	mapper.loadMappingRules(input);
 
-	EXPECT_THAT(mapper.getEU5Traits("ruler", {"just", "pensive", "arbitrary"}), IsEmpty());			// vetoed
-	EXPECT_THAT(mapper.getEU5Traits("ruler", {"patient", "impatient"}), ElementsAre("careful"));		// calm vetoed, careful 1
-	EXPECT_THAT(mapper.getEU5Traits("ruler", {"compassionate"}), IsEmpty());								// -2 isn't a veto, but isn't positive either
-	EXPECT_THAT(mapper.getEU5Traits("ruler", {"sadistic", "compassionate"}), ElementsAre("cruel")); // 3 - 2 = 1
+	EXPECT_THAT(mapper.getEU5Traits("ruler", {"just", "pensive", "arbitrary"}), testing::IsEmpty());			// vetoed
+	EXPECT_THAT(mapper.getEU5Traits("ruler", {"patient", "impatient"}), testing::ElementsAre("careful"));		// calm vetoed, careful 1
+	EXPECT_THAT(mapper.getEU5Traits("ruler", {"compassionate"}), testing::IsEmpty());								// -2 isn't a veto, but isn't positive either
+	EXPECT_THAT(mapper.getEU5Traits("ruler", {"sadistic", "compassionate"}), testing::ElementsAre("cruel")); // 3 - 2 = 1
 }
 
 TEST(Mappers_TraitMapperTests, CategoriesAreSeparate)
@@ -84,7 +81,7 @@ TEST(Mappers_TraitMapperTests, CategoriesAreSeparate)
 	mappers::TraitMapper mapper;
 	mapper.loadMappingRules(input);
 
-	EXPECT_THAT(mapper.getEU5Traits("health", {"blind", "one_legged", "just"}), ElementsAre("blind", "maimed"));
+	EXPECT_THAT(mapper.getEU5Traits("health", {"blind", "one_legged", "just"}), testing::ElementsAre("blind", "maimed"));
 	EXPECT_EQ(2, mapper.getCategories().size());
 }
 
@@ -95,6 +92,6 @@ TEST(Mappers_TraitMapperTests, BadWeightsAreSkipped)
 	mappers::TraitMapper mapper;
 	mapper.loadMappingRules(input);
 
-	EXPECT_THAT(mapper.getEU5Traits("ruler", {"just"}), IsEmpty());
-	EXPECT_THAT(mapper.getEU5Traits("ruler", {"pensive"}), ElementsAre("just"));
+	EXPECT_THAT(mapper.getEU5Traits("ruler", {"just"}), testing::IsEmpty());
+	EXPECT_THAT(mapper.getEU5Traits("ruler", {"pensive"}), testing::ElementsAre("just"));
 }

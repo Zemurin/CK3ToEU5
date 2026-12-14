@@ -12,8 +12,8 @@ namespace CK3
 class TitleHistoryEntry: commonItems::parser
 {
   public:
-	using commonItems::parser::foundScalar;
-	using commonItems::parser::getScalar;
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
+	[[nodiscard]] const auto& getScalar() const { return commonItems::parser::getScalar(); }
 	explicit TitleHistoryEntry(std::istream& theStream);
 
 	[[nodiscard]] const auto& getHolderID() const { return holderID; }

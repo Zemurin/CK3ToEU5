@@ -3,9 +3,6 @@
 #include <gmock/gmock-matchers.h>
 #include <gmock/gmock-more-matchers.h>
 
-using testing::ElementsAre;
-using testing::IsEmpty;
-
 TEST(Mappers_GovernmentMapperTests, UnknownGovernmentGivesNothing)
 {
 	std::stringstream input;
@@ -29,7 +26,7 @@ TEST(Mappers_GovernmentMapperTests, GovernmentCanBeMatched)
 	const auto match = mapper.matchGovernment("merchant_government", "d_venice");
 	ASSERT_TRUE(match);
 	EXPECT_EQ("republic", match->getEU5GovernmentType());
-	EXPECT_THAT(match->getReforms(), ElementsAre("merchant_republic"));
+	EXPECT_THAT(match->getReforms(), testing::ElementsAre("merchant_republic"));
 	EXPECT_EQ("oligarchic_elective", match->getHeirSelection());
 }
 
@@ -42,7 +39,7 @@ TEST(Mappers_GovernmentMapperTests, ReformsAndHeirSelectionAreOptional)
 
 	const auto match = mapper.matchGovernment("tribal_government");
 	ASSERT_TRUE(match);
-	EXPECT_THAT(match->getReforms(), IsEmpty());
+	EXPECT_THAT(match->getReforms(), testing::IsEmpty());
 	EXPECT_FALSE(match->getHeirSelection());
 }
 
@@ -53,7 +50,7 @@ TEST(Mappers_GovernmentMapperTests, ReformsKeepFileOrderWithoutDuplicates)
 	mappers::GovernmentMapper mapper;
 	mapper.loadMappingRules(input);
 
-	EXPECT_THAT(mapper.matchGovernment("feudal_government")->getReforms(), ElementsAre("b_reform", "a_reform"));
+	EXPECT_THAT(mapper.matchGovernment("feudal_government")->getReforms(), testing::ElementsAre("b_reform", "a_reform"));
 }
 
 TEST(Mappers_GovernmentMapperTests, TitleLinksGoFirstWhereverTheyAre)
@@ -79,9 +76,9 @@ TEST(Mappers_GovernmentMapperTests, TitleLinkWithGovernmentsNeedsThem)
 	mappers::GovernmentMapper mapper;
 	mapper.loadMappingRules(input);
 
-	EXPECT_THAT(mapper.matchGovernment("japan_feudal_government", "e_japan")->getReforms(), ElementsAre("shogunate"));
-	EXPECT_THAT(mapper.matchGovernment("japan_administrative_government", "e_japan")->getReforms(), IsEmpty());
-	EXPECT_THAT(mapper.matchGovernment("japan_feudal_government", "k_yamato")->getReforms(), ElementsAre("daimyo"));
+	EXPECT_THAT(mapper.matchGovernment("japan_feudal_government", "e_japan")->getReforms(), testing::ElementsAre("shogunate"));
+	EXPECT_THAT(mapper.matchGovernment("japan_administrative_government", "e_japan")->getReforms(), testing::IsEmpty());
+	EXPECT_THAT(mapper.matchGovernment("japan_feudal_government", "k_yamato")->getReforms(), testing::ElementsAre("daimyo"));
 }
 
 TEST(Mappers_GovernmentMapperTests, BrokenLinksAreSkippedAndFirstMatchWins)
@@ -108,5 +105,5 @@ TEST(Mappers_GovernmentMapperTests, ThePopeGetsLawsNobodyElseHas)
 
 	EXPECT_THAT(mapper.matchGovernment("theocracy_government", "k_papal_state")->getLaws(),
 		 testing::ElementsAre(testing::Pair("theocratic_leadership", "the_papacy")));
-	EXPECT_THAT(mapper.matchGovernment("theocracy_government", "d_rome")->getLaws(), IsEmpty());
+	EXPECT_THAT(mapper.matchGovernment("theocracy_government", "d_rome")->getLaws(), testing::IsEmpty());
 }

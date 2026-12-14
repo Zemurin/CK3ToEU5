@@ -21,7 +21,7 @@ class CoatOfArms;
 class House: commonItems::parser
 {
   public:
-	using commonItems::parser::foundScalar;
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	House() = default;
 	House(std::istream& theStream, long long theID);
 

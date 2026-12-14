@@ -2,8 +2,6 @@
 #include "gtest/gtest.h"
 #include <gmock/gmock-matchers.h>
 
-using testing::UnorderedElementsAre;
-
 TEST(Mappers_CultureMapperTests, NonMatchGivesEmptyOptional)
 {
 	std::stringstream input;
@@ -25,7 +23,7 @@ TEST(Mappers_CultureMapperTests, SimpleCultureMatches)
 	EXPECT_EQ("swedish", mapper.cultureMatch("swedish", "", {}, ""));
 	EXPECT_EQ("swedish", mapper.cultureMatch("old_swedish", "catholic", {"stockholm"}, "SWE"));
 	EXPECT_TRUE(mapper.isMappedCK3Culture("old_swedish"));
-	EXPECT_THAT(mapper.getEU5Cultures(), UnorderedElementsAre("swedish"));
+	EXPECT_THAT(mapper.getEU5Cultures(), testing::UnorderedElementsAre("swedish"));
 }
 
 TEST(Mappers_CultureMapperTests, LinksWithoutEitherSideAreSkipped)

@@ -21,7 +21,7 @@ namespace CK3
 class Culture: commonItems::parser
 {
   public:
-	using commonItems::parser::foundScalar;
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	Culture() = default;
 	Culture(std::istream& theStream, long long theID, const commonItems::Color::Factory& colorFactory);
 

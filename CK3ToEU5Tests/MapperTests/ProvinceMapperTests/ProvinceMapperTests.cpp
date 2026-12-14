@@ -3,9 +3,6 @@
 #include <gmock/gmock-matchers.h>
 #include <gmock/gmock-more-matchers.h>
 
-using testing::ElementsAre;
-using testing::IsEmpty;
-
 TEST(Mappers_ProvinceMapperTests, EmptyMappingsDefaultToEmpty)
 {
 	std::stringstream input;
@@ -27,9 +24,9 @@ TEST(Mappers_ProvinceMapperTests, CanLookupEU5Locations)
 	mappers::ProvinceMapper mapper;
 	mapper.loadProvinceMappings(input);
 
-	EXPECT_THAT(mapper.getEU5Locations(1), ElementsAre("stockholm", "uppsala"));
-	EXPECT_THAT(mapper.getEU5Locations(2), ElementsAre("stockholm", "uppsala"));
-	EXPECT_THAT(mapper.getEU5Locations(3), IsEmpty());
+	EXPECT_THAT(mapper.getEU5Locations(1), testing::ElementsAre("stockholm", "uppsala"));
+	EXPECT_THAT(mapper.getEU5Locations(2), testing::ElementsAre("stockholm", "uppsala"));
+	EXPECT_THAT(mapper.getEU5Locations(3), testing::IsEmpty());
 }
 
 TEST(Mappers_ProvinceMapperTests, CanLookupCK3Provinces)
@@ -41,9 +38,9 @@ TEST(Mappers_ProvinceMapperTests, CanLookupCK3Provinces)
 	mappers::ProvinceMapper mapper;
 	mapper.loadProvinceMappings(input);
 
-	EXPECT_THAT(mapper.getCK3Provinces("stockholm"), ElementsAre(2, 1));
-	EXPECT_THAT(mapper.getCK3Provinces("uppsala"), ElementsAre(2, 1));
-	EXPECT_THAT(mapper.getCK3Provinces("visby"), IsEmpty());
+	EXPECT_THAT(mapper.getCK3Provinces("stockholm"), testing::ElementsAre(2, 1));
+	EXPECT_THAT(mapper.getCK3Provinces("uppsala"), testing::ElementsAre(2, 1));
+	EXPECT_THAT(mapper.getCK3Provinces("visby"), testing::IsEmpty());
 }
 
 TEST(Mappers_ProvinceMapperTests, EmptyLinksAndBadIDsAreSkipped)
@@ -59,9 +56,9 @@ TEST(Mappers_ProvinceMapperTests, EmptyLinksAndBadIDsAreSkipped)
 	mapper.loadProvinceMappings(input);
 
 	EXPECT_EQ(3, mapper.getMappings().size()); // Only the fully empty link is dropped on parsing, the half-empty ones are never used.
-	EXPECT_THAT(mapper.getEU5Locations(5), IsEmpty());
-	EXPECT_THAT(mapper.getCK3Provinces("melnikovo"), IsEmpty());
-	EXPECT_THAT(mapper.getCK3Provinces("stockholm"), ElementsAre(4));
+	EXPECT_THAT(mapper.getEU5Locations(5), testing::IsEmpty());
+	EXPECT_THAT(mapper.getCK3Provinces("melnikovo"), testing::IsEmpty());
+	EXPECT_THAT(mapper.getCK3Provinces("stockholm"), testing::ElementsAre(4));
 }
 
 TEST(Mappers_ProvinceMapperTests, FirstLinkWinsForDuplicates)
@@ -75,9 +72,9 @@ TEST(Mappers_ProvinceMapperTests, FirstLinkWinsForDuplicates)
 	mappers::ProvinceMapper mapper;
 	mapper.loadProvinceMappings(input);
 
-	EXPECT_THAT(mapper.getEU5Locations(1), ElementsAre("stockholm"));
-	EXPECT_THAT(mapper.getEU5Locations(2), ElementsAre("stockholm"));
-	EXPECT_THAT(mapper.getCK3Provinces("stockholm"), ElementsAre(1));
+	EXPECT_THAT(mapper.getEU5Locations(1), testing::ElementsAre("stockholm"));
+	EXPECT_THAT(mapper.getEU5Locations(2), testing::ElementsAre("stockholm"));
+	EXPECT_THAT(mapper.getCK3Provinces("stockholm"), testing::ElementsAre(1));
 }
 
 TEST(Mappers_ProvinceMapperTests, OnlyTheFirstVersionIsUsed)
@@ -92,8 +89,8 @@ TEST(Mappers_ProvinceMapperTests, OnlyTheFirstVersionIsUsed)
 	mappers::ProvinceMapper mapper;
 	mapper.loadProvinceMappings(input);
 
-	EXPECT_THAT(mapper.getEU5Locations(1), ElementsAre("stockholm"));
-	EXPECT_THAT(mapper.getCK3Provinces("uppsala"), IsEmpty());
+	EXPECT_THAT(mapper.getEU5Locations(1), testing::ElementsAre("stockholm"));
+	EXPECT_THAT(mapper.getCK3Provinces("uppsala"), testing::IsEmpty());
 }
 
 TEST(Mappers_ProvinceMapperTests, MappingsCanBeLoadedFromFile)
@@ -101,8 +98,8 @@ TEST(Mappers_ProvinceMapperTests, MappingsCanBeLoadedFromFile)
 	mappers::ProvinceMapper mapper;
 	mapper.loadProvinceMappings("TestFiles/configurables/province_mappings.txt");
 
-	EXPECT_THAT(mapper.getEU5Locations(1), ElementsAre("stockholm"));
-	EXPECT_THAT(mapper.getEU5Locations(3), ElementsAre("uppsala", "enkoping"));
+	EXPECT_THAT(mapper.getEU5Locations(1), testing::ElementsAre("stockholm"));
+	EXPECT_THAT(mapper.getEU5Locations(3), testing::ElementsAre("uppsala", "enkoping"));
 }
 
 TEST(Mappers_ProvinceMapperTests, VanillaFileIsPickedWithoutMods)
@@ -129,6 +126,6 @@ TEST(Mappers_ProvinceMapperTests, ModFileIsPickedForMapMods)
 
 	mappers::ProvinceMapper mapper;
 	mapper.loadProvinceMappings(file);
-	EXPECT_THAT(mapper.getEU5Locations(1), IsEmpty());
-	EXPECT_THAT(mapper.getEU5Locations(7), ElementsAre("stockholm"));
+	EXPECT_THAT(mapper.getEU5Locations(1), testing::IsEmpty());
+	EXPECT_THAT(mapper.getEU5Locations(7), testing::ElementsAre("stockholm"));
 }

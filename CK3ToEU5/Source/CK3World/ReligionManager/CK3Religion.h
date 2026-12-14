@@ -14,7 +14,7 @@ class Faith;
 class Religion: commonItems::parser
 {
   public:
-	using commonItems::parser::foundScalar;
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	Religion() = default;
 	Religion(std::istream& theStream, long long theID);
 
