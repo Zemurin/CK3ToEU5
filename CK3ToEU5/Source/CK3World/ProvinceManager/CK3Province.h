@@ -17,9 +17,10 @@ namespace CK3
 class Province: commonItems::parser
 {
   public:
-	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	Province() = default;
 	Province(std::istream& theStream, int theID);
+
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 
 	[[nodiscard]] auto getID() const { return ID; }
 	[[nodiscard]] const auto& getHoldingType() const { return holdingType; } // castle_holding, city_holding, tribal_holding... or nothing.

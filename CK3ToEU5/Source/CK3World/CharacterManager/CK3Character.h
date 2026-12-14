@@ -39,9 +39,10 @@ class Character: commonItems::parser
 		int prowess = 0;
 	};
 
-	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	Character() = default;
 	Character(std::istream& theStream, long long theID);
+
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 
 	[[nodiscard]] auto getID() const { return ID; }
 	[[nodiscard]] const auto& getNameKey() const { return nameKey; }

@@ -11,9 +11,10 @@ namespace CK3
 class HouseName: commonItems::parser
 {
   public:
-	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	HouseName() = default;
 	explicit HouseName(std::istream& theStream);
+
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 
 	[[nodiscard]] const auto& getName() const { return name; }
 	[[nodiscard]] const auto& getPrefix() const { return prefix; }

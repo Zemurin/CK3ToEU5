@@ -20,9 +20,10 @@ namespace CK3
 class LandedTitle: commonItems::parser
 {
   public:
-	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	LandedTitle() = default;
 	LandedTitle(std::istream& theStream, std::string theName, const commonItems::Color::Factory& colorFactory);
+
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 
 	[[nodiscard]] const auto& getName() const { return name; }
 	[[nodiscard]] const auto& getColor() const { return color; }

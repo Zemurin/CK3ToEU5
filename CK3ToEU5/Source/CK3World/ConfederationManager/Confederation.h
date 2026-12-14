@@ -22,9 +22,10 @@ class House;
 class Confederation: commonItems::parser
 {
   public:
-	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	Confederation() = default;
 	Confederation(std::istream& theStream, long long theID, const commonItems::Color::Factory& colorFactory);
+
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 
 	[[nodiscard]] auto getID() const { return ID; }
 	[[nodiscard]] const auto& getType() const { return type; }

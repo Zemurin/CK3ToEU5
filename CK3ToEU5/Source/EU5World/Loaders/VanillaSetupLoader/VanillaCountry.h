@@ -15,10 +15,11 @@ namespace EU5
 class VanillaCountry: commonItems::parser
 {
   public:
-	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); } // Was it a lone value (TAG = none) where the block should be?
-	[[nodiscard]] const auto& getScalar() const { return commonItems::parser::getScalar(); }
 	VanillaCountry() = default;
 	explicit VanillaCountry(std::istream& theStream);
+
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); } // Was it a lone value (TAG = none) where the block should be?
+	[[nodiscard]] const auto& getScalar() const { return commonItems::parser::getScalar(); }
 
 	[[nodiscard]] const auto& getItems() const { return items; } // key -> "= value" or "= { ... }", in file order, duplicates and all.
 	[[nodiscard]] const auto& getCapital() const { return capital; }

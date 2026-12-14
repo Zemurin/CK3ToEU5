@@ -16,9 +16,10 @@ class Rite;
 class CountyDetail: commonItems::parser
 {
   public:
-	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	CountyDetail() = default;
 	CountyDetail(std::istream& theStream, std::string theName);
+
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 
 	[[nodiscard]] const auto& getName() const { return name; }
 	[[nodiscard]] auto getProsperity() const { return prosperity; }

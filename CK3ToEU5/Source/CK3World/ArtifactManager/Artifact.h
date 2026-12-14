@@ -15,9 +15,10 @@ namespace CK3
 class Artifact: commonItems::parser
 {
   public:
-	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	Artifact() = default;
 	explicit Artifact(std::istream& theStream);
+
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 
 	[[nodiscard]] const auto& getName() const { return name; }
 	[[nodiscard]] const auto& getDescription() const { return description; }

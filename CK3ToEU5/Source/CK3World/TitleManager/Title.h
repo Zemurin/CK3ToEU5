@@ -53,9 +53,10 @@ inline bool isCardinalTitle(const std::string& titleName)
 class Title: commonItems::parser
 {
   public:
-	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	Title() = default;
 	Title(std::istream& theStream, long long theID, const commonItems::Color::Factory& colorFactory);
+
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 
 	// raw save data
 	[[nodiscard]] auto getID() const { return ID; }

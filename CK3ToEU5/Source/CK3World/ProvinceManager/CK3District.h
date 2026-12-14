@@ -12,9 +12,10 @@ namespace CK3
 class District: commonItems::parser
 {
   public:
-	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 	District() = default;
 	explicit District(std::istream& theStream);
+
+	[[nodiscard]] bool foundScalar() const { return commonItems::parser::foundScalar(); }
 
 	[[nodiscard]] const auto& getType() const { return type; }
 	[[nodiscard]] const auto& getBuildingIDs() const { return buildingIDs; }
